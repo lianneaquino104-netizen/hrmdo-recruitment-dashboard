@@ -1,5 +1,6 @@
 import csv
 import io
+import os
 import sqlite3
 from flask import Flask, Response, render_template, request, redirect, url_for, jsonify
 
@@ -418,6 +419,8 @@ def toggle_posting(posting_id):
     return redirect(url_for("postings"))
 
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True, port=8080)
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host="0.0.0.0", port=port, debug=False)
