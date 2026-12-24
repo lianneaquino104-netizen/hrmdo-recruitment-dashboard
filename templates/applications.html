@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMDO Workspace - Applications</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display: flex; background-color: #f4f6f9; color: #1e293b; min-height: 100vh; }
+        
+        .sidebar { width: 250px; background-color: #161e2e; color: #94a3b8; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 15px; }
+        .brand { display: flex; align-items: center; gap: 12px; color: #fff; margin-bottom: 30px; }
+        .brand-badge { background: #3b82f6; padding: 8px 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+        .brand-title { font-size: 14px; font-weight: 600; }
+        .brand-sub { font-size: 10px; color: #64748b; letter-spacing: 0.5px; }
+        .nav-label { font-size: 11px; font-weight: 600; color: #64748b; margin: 18px 0 8px 10px; letter-spacing: 0.5px; }
+        .nav-item { display: block; padding: 10px 12px; color: #cbd5e1; text-decoration: none; border-radius: 6px; font-size: 14px; margin-bottom: 4px; }
+        .nav-item:hover { background-color: #1e293b; color: #fff; }
+        .nav-item.active { background-color: #334155; color: #fff; font-weight: 500; }
+        .user-profile { display: flex; align-items: center; gap: 10px; border-top: 1px solid #1e293b; padding-top: 15px; color: #fff; font-size: 13px; }
+        .avatar { width: 32px; height: 32px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+
+        .main { flex: 1; padding: 28px 36px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .breadcrumb { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+        .page-title { font-size: 22px; font-weight: 700; color: #0f172a; }
+        .page-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+        .btn { padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; }
+        .btn-primary { background: #1e293b; color: #fff; border: none; }
+
+        .filter-bar { display: flex; gap: 12px; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 20px; align-items: center; }
+        .filter-bar input { flex: 1; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+        .filter-bar select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff; }
+
+        .table-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #f8fafc; padding: 14px 18px; font-size: 11px; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #e2e8f0; }
+        td { padding: 14px 18px; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+        .app-name { font-weight: 600; color: #0f172a; }
+        .app-email { font-size: 12px; color: #64748b; }
+
+        .stage-badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; display: inline-block; }
+        .stage-Appointed { background: #1e293b; color: #fff; }
+        .stage-Offered { background: #dcfce7; color: #166534; }
+        .stage-Interviewed { background: #e0e7ff; color: #3730a3; }
+        .stage-Screened { background: #fef3c7; color: #92400e; }
+        .stage-Applied { background: #dbeafe; color: #1e40af; }
+        .stage-Not { background: #fee2e2; color: #991b1b; }
+
+        .view-btn { background: none; border: none; color: #2563eb; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .view-btn:hover { text-decoration: underline; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.5); align-items: center; justify-content: center; }
+        .modal-content { background: #fff; padding: 24px; border-radius: 10px; width: 400px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .form-group input, .form-group select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div>
+            <div class="brand">
+                <div class="brand-badge">HR</div>
+                <div>
+                    <div class="brand-title">HRMDO Workspace</div>
+                    <div class="brand-sub">INTERNAL STAFF TOOL</div>
+                </div>
+            </div>
+            <div class="nav-label">OVERVIEW</div>
+            <a href="/" class="nav-item">● Dashboard</a>
+            
+            <div class="nav-label">RECRUITMENT</div>
+            <a href="/postings" class="nav-item">● Posting</a>
+            <a href="/applications" class="nav-item active">● Applications</a>
+            <a href="/pipeline" class="nav-item">● Pipeline</a>
+
+            <div class="nav-label">PERSONNEL</div>
+            <a href="/employees" class="nav-item">● Employee Portal</a>
+            <a href="/reports" class="nav-item">● Reports</a>
+        </div>
+        <div class="user-profile">
+            <div class="avatar">JD</div>
+            <div>Juan Dela Cruz</div>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <div>
+                <div class="breadcrumb">Recruitment / Applications</div>
+                <div class="page-title">Applications</div>
+                <div class="page-sub">All applicants across active postings · Province of Pangasinan</div>
+            </div>
+        </div>
+
+        <form method="GET" action="/applications" class="filter-bar">
+            <input type="text" name="search" placeholder="Search by name and position..." value="{{ search }}">
+            <select name="position">
+                <option value="">All positions</option>
+                {% for p in postings %}
+                <option value="{{ p['title'] }}" {% if selected_pos == p['title'] %}selected{% endif %}>{{ p['title'] }}</option>
+                {% endfor %}
+            </select>
+            <select name="stage">
+                <option value="">All stages</option>
+                {% for s in ['Applied', 'Screened', 'Interviewed', 'Offered', 'Appointed', 'Not shortlisted'] %}
+                <option value="{{ s }}" {% if selected_stage == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a href="/applications" class="btn" style="text-decoration:none;">Reset</a>
+        </form>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Position Applied</th>
+                        <th>Stage</th>
+                        <th>Date Applied</th>
+                        <th>Screening Score</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in apps %}
+                    <tr>
+                        <td>
+                            <div class="app-name">{{ app['applicant_name'] }}</div>
+                            <div class="app-email">{{ app['email'] }}</div>
+                        </td>
+                        <td>{{ app['position_applied'] }}</td>
+                        <td>
+                            <span class="stage-badge stage-{{ app['stage'].split()[0] }}">{{ app['stage'] }}</span>
+                        </td>
+                        <td>{{ app['date_applied'] }}</td>
+                        <td>
+                            {% if app['screening_score'] is not none %}
+                                <strong>{{ app['screening_score'] }}</strong> / 100
+                            {% else %}
+                                <span style="color:#94a3b8; font-style:italic;">— not yet screened</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-id="{{ app['id'] }}"
+                                data-name="{{ app['applicant_name'] }}"
+                                data-stage="{{ app['stage'] }}"
+                                data-score="{{ app['screening_score'] if app['screening_score'] is not none else '' }}"
+                            >View →</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h3 id="modalAppName" style="margin-bottom: 16px;">Update Applicant</h3>
+            <form id="editForm" method="POST">
+                <div class="form-group">
+                    <label>Application Stage</label>
+                    <select name="stage" id="modalStage">
+                        <option value="Applied">Applied</option>
+                        <option value="Screened">Screened</option>
+                        <option value="Interviewed">Interviewed</option>
+                        <option value="Offered">Offered</option>
+                        <option value="Appointed">Appointed</option>
+                        <option value="Not shortlisted">Not shortlisted</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Screening Score (0 - 100)</label>
+                    <input type="number" name="screening_score" id="modalScore" min="0" max="100">
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const editModal = document.getElementById('editModal');
+        const editForm = document.getElementById('editForm');
+        const modalAppName = document.getElementById('modalAppName');
+        const modalStage = document.getElementById('modalStage');
+        const modalScore = document.getElementById('modalScore');
+
+        document.querySelectorAll('.view-btn').forEach((button) => {
+            button.addEventListener('click', () => {
+                const applicantId = button.dataset.id;
+                editForm.action = `/update-applicant/${applicantId}`;
+                modalAppName.textContent = `Update ${button.dataset.name}`;
+                modalStage.value = button.dataset.stage;
+                modalScore.value = button.dataset.score;
+                editModal.style.display = 'flex';
+                modalStage.focus();
+            });
+        });
+
+        function closeEditModal() {
+            editModal.style.display = 'none';
+        }
+
+        document.getElementById('cancelEdit').addEventListener('click', closeEditModal);
+
+        editModal.addEventListener('click', (event) => {
+            if (event.target === editModal) {
+                closeEditModal();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeEditModal();
+            }
+        });
+    </script>
+</body>
+</html>

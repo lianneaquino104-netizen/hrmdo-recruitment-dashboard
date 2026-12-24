@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMDO Workspace - Job Postings</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display: flex; background-color: #f4f6f9; color: #1e293b; min-height: 100vh; }
+
+        .sidebar { width: 250px; background-color: #161e2e; color: #94a3b8; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 15px; }
+        .brand { display: flex; align-items: center; gap: 12px; color: #fff; margin-bottom: 30px; }
+        .brand-badge { background: #3b82f6; padding: 8px 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+        .brand-title { font-size: 14px; font-weight: 600; }
+        .brand-sub { font-size: 10px; color: #64748b; letter-spacing: 0.5px; }
+        .nav-label { font-size: 11px; font-weight: 600; color: #64748b; margin: 18px 0 8px 10px; letter-spacing: 0.5px; }
+        .nav-item { display: block; padding: 10px 12px; color: #cbd5e1; text-decoration: none; border-radius: 6px; font-size: 14px; margin-bottom: 4px; }
+        .nav-item:hover { background-color: #1e293b; color: #fff; }
+        .nav-item.active { background-color: #334155; color: #fff; font-weight: 500; }
+        .user-profile { display: flex; align-items: center; gap: 10px; border-top: 1px solid #1e293b; padding-top: 15px; color: #fff; font-size: 13px; }
+        .avatar { width: 32px; height: 32px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+
+        .main { flex: 1; min-width: 0; padding: 28px 36px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .breadcrumb { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+        .page-title { font-size: 22px; font-weight: 700; color: #0f172a; }
+        .page-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 18px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .btn-outline { background-color: #ffffff; color: #1f2937; border: 1px solid #d1d5db; }
+        .btn-primary { background-color: #162238; color: #ffffff; border: 1px solid #162238; }
+        .btn-primary:hover { background-color: #0f172a; }
+
+        .table-card { background: #fff; border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #f8fafc; padding: 13px 18px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; border-bottom: 1px solid #e2e8f0; }
+        td { padding: 14px 18px; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+        tr:hover td { background-color: #f8fafc; }
+
+        .status-badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; display: inline-block; }
+        .status-Open { background: #dcfce7; color: #166534; }
+        .status-Closed { background: #f1f5f9; color: #64748b; }
+
+        .toggle-btn { background: none; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: 600; color: #334155; cursor: pointer; }
+        .toggle-btn:hover { background: #f1f5f9; }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); align-items: center; justify-content: center; z-index: 1000; }
+        .modal-content { background: #fff; padding: 24px; border-radius: 10px; width: 400px; max-width: calc(100vw - 32px); }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .form-group input, .form-group select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <div class="brand-badge">HR</div>
+                <div>
+                    <div class="brand-title">HRMDO Workspace</div>
+                    <div class="brand-sub">INTERNAL STAFF TOOL</div>
+                </div>
+            </div>
+            <div class="nav-label">OVERVIEW</div>
+            <a href="/" class="nav-item">● Dashboard</a>
+
+            <div class="nav-label">RECRUITMENT</div>
+            <a href="/postings" class="nav-item active">● Posting</a>
+            <a href="/applications" class="nav-item">● Applications</a>
+            <a href="/pipeline" class="nav-item">● Pipeline</a>
+
+            <div class="nav-label">PERSONNEL</div>
+            <a href="/employees" class="nav-item">● Employee Portal</a>
+            <a href="/reports" class="nav-item">● Reports</a>
+        </div>
+        <div class="user-profile">
+            <div class="avatar">JD</div>
+            <div>Juan Dela Cruz</div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="header">
+            <div>
+                <div class="breadcrumb">Recruitment / <b>Job Postings</b></div>
+                <div class="page-title">Job Postings</div>
+                <div class="page-sub">Manage vacant positions and recruitment openings · Province of Pangasinan</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="openPostingModal">+ New Posting</button>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Position Title</th>
+                        <th>Department / Office</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in postings %}
+                    <tr>
+                        <td style="color: #64748b;">#{{ job['id'] }}</td>
+                        <td style="font-weight: 600; color: #0f172a;">{{ job['title'] }}</td>
+                        <td>{{ job['department'] }}</td>
+                        <td>
+                            <span class="status-badge status-{{ job['status'] }}">{{ job['status'] }}</span>
+                        </td>
+                        <td>
+                            <form action="/toggle-posting/{{ job['id'] }}" method="POST" style="display:inline;">
+                                <button type="submit" class="toggle-btn">
+                                    {{ 'Close Posting' if job['status'] == 'Open' else 'Reopen' }}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align:center; padding: 28px; color: #64748b;">No job postings found. Click "+ New Posting" to create one.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="modal" id="postingModal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 16px; font-size: 16px;">Create New Job Posting</h3>
+            <form method="POST" action="/add-posting">
+                <div class="form-group">
+                    <label for="postingTitle">Position Title</label>
+                    <input type="text" id="postingTitle" name="title" placeholder="e.g. Administrative Officer II" required>
+                </div>
+                <div class="form-group">
+                    <label for="postingDepartment">Department</label>
+                    <select id="postingDepartment" name="department">
+                        <option value="HRMO">HRMO</option>
+                        <option value="Administrative">Administrative</option>
+                        <option value="Finance">Finance</option>
+                        <option value="IT / MIS">IT / MIS</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelPosting">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Posting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const postingModal = document.getElementById('postingModal');
+        document.getElementById('openPostingModal').addEventListener('click', () => {
+            postingModal.style.display = 'flex';
+        });
+        document.getElementById('cancelPosting').addEventListener('click', () => {
+            postingModal.style.display = 'none';
+        });
+        postingModal.addEventListener('click', (e) => {
+            if (e.target === postingModal) postingModal.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>

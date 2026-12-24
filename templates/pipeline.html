@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMDO Workspace - Recruitment Pipeline</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display: flex; min-height: 100vh; background: #f4f6f9; color: #1e293b; }
+        .sidebar { width: 250px; flex-shrink: 0; background: #161e2e; color: #94a3b8; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 15px; }
+        .brand { display: flex; align-items: center; gap: 12px; color: #fff; margin-bottom: 30px; }
+        .brand-badge { background: #3b82f6; padding: 8px 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+        .brand-title { font-size: 14px; font-weight: 600; }
+        .brand-sub { font-size: 10px; color: #64748b; letter-spacing: .5px; }
+        .nav-label { margin: 18px 0 8px 10px; color: #64748b; font-size: 11px; font-weight: 600; letter-spacing: .5px; }
+        .nav-item { display: block; margin-bottom: 4px; padding: 10px 12px; border-radius: 6px; color: #cbd5e1; text-decoration: none; font-size: 14px; }
+        .nav-item:hover { background: #1e293b; color: #fff; }
+        .nav-item.active { background: #334155; color: #fff; font-weight: 500; }
+        .user-profile { display: flex; align-items: center; gap: 10px; padding-top: 15px; border-top: 1px solid #1e293b; color: #fff; font-size: 13px; }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #3b82f6; color: #fff; font-size: 12px; font-weight: bold; }
+        .main { flex: 1; min-width: 0; padding: 28px 32px; }
+        .header { margin-bottom: 18px; }
+        .breadcrumb { margin-bottom: 5px; color: #64748b; font-size: 12px; }
+        .page-title { color: #0f172a; font-size: 23px; font-weight: 700; line-height: 1.25; }
+        .page-sub { margin-top: 4px; color: #64748b; font-size: 13px; }
+        .notice { margin-bottom: 16px; padding: 11px 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font-size: 13px; }
+        .notice.success { border-color: #86efac; color: #166534; background: #f0fdf4; }
+        .notice.error { border-color: #fecaca; color: #991b1b; background: #fef2f2; }
+        .pipeline-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 18px; padding: 14px; border: 1px solid #d1d5db; border-radius: 9px; background: #fff; }
+        .filter-field { display: flex; flex: 1 1 220px; flex-direction: column; gap: 6px; }
+        .filter-field label { color: #475569; font-size: 11px; font-weight: 600; }
+        .filter-field input, .filter-field select { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #1e293b; font-size: 13px; }
+        .filter-actions { display: flex; align-items: center; gap: 8px; }
+        .btn { min-height: 38px; padding: 8px 14px; border: 1px solid #162238; border-radius: 6px; background: #162238; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+        .btn:hover { background: #0f172a; }
+        .btn-reset { padding: 9px 5px; color: #475569; font-size: 12px; text-decoration: none; white-space: nowrap; }
+        .pipeline-board { display: flex; flex-direction: column; gap: 0; }
+        .stage-lane { margin-bottom: 16px; padding: 16px 20px; border: 1px solid #d1d5db; border-left: 4px solid #3b82f6; border-radius: 10px; background: #fff; }
+        .stage-lane--applied { border-left-color: #3b82f6; }
+        .stage-lane--screened { border-left-color: #f59e0b; }
+        .stage-lane--interviewed { border-left-color: #6366f1; }
+        .stage-lane--offered { border-left-color: #10b981; }
+        .stage-lane--appointed { border-left-color: #162238; }
+        .lane-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+        .lane-title-group { display: flex; align-items: center; gap: 9px; }
+        .lane-title-group h2 { color: #0f172a; font-size: 15px; font-weight: 700; }
+        .stage-count { min-width: 25px; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f1f5f9; color: #334155; text-align: center; font-size: 11px; font-weight: 700; }
+        .lane-note { color: #64748b; font-size: 11px; text-align: right; }
+        .lane-candidates { display: flex; flex-direction: row; gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+        .app-card { width: 280px; min-width: 260px; max-width: 280px; flex-shrink: 0; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+        .applicant-name { color: #0f172a; font-size: 14px; font-weight: 700; line-height: 1.35; }
+        .applicant-position { margin-top: 3px; color: #475569; font-size: 12px; line-height: 1.4; }
+        .applicant-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; margin-top: 12px; }
+        .applicant-date { color: #64748b; font-size: 11px; }
+        .score-pill { display: inline-flex; align-items: center; padding: 4px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+        .score-high { background: #dcfce7; color: #166534; }
+        .score-review { background: #fef3c7; color: #92400e; }
+        .score-empty { background: #f1f5f9; color: #64748b; }
+        .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+        .advance-form { margin: 0; }
+        .btn-advance { min-height: 30px; padding: 6px 8px; border-color: #cbd5e1; background: #f8fafc; color: #162238; font-size: 10px; }
+        .btn-advance:hover { border-color: #94a3b8; background: #f1f5f9; }
+        .details-link { color: #2563eb; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .details-link:hover { text-decoration: underline; }
+        .complete-label { color: #64748b; font-size: 10px; }
+        .empty-stage { display: flex; min-width: 260px; min-height: 42px; align-items: center; padding: 10px 12px; border: 1px dashed #cbd5e1; border-radius: 8px; color: #94a3b8; font-size: 12px; }
+        @media (max-width: 760px) { body { display: block; } .sidebar { width: 100%; } .main { padding: 20px; } }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <div class="brand"><div class="brand-badge">HR</div><div><div class="brand-title">HRMDO Workspace</div><div class="brand-sub">INTERNAL STAFF TOOL</div></div></div>
+            <div class="nav-label">OVERVIEW</div>
+            <a href="/" class="nav-item">● Dashboard</a>
+            <div class="nav-label">RECRUITMENT</div>
+            <a href="/postings" class="nav-item">● Posting</a>
+            <a href="/applications" class="nav-item">● Applications</a>
+            <a href="/pipeline" class="nav-item active" aria-current="page">● Pipeline</a>
+            <div class="nav-label">PERSONNEL</div>
+            <a href="/employees" class="nav-item">● Employee Portal</a>
+            <a href="/reports" class="nav-item">● Reports</a>
+        </div>
+        <div class="user-profile"><div class="avatar">JD</div><div>Juan Dela Cruz</div></div>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <div class="breadcrumb">Recruitment / Pipeline</div>
+            <h1 class="page-title">Recruitment Pipeline</h1>
+            <p class="page-sub">Move applicants through each stage of the hiring process.</p>
+        </header>
+
+        {% if updated %}<div class="notice success" role="status">Applicant advanced to the next stage.</div>{% endif %}
+        {% if error == 'not-found' %}<div class="notice error" role="alert">That application could not be found.</div>{% elif error == 'no-next-stage' %}<div class="notice error" role="alert">This application cannot be advanced further.</div>{% endif %}
+
+        <form class="pipeline-filter" method="GET" action="/pipeline">
+            <div class="filter-field">
+                <label for="positionFilter">Position Applied</label>
+                <select id="positionFilter" name="position">
+                    <option value="">All active postings</option>
+                    {% for posting in postings %}
+                    <option value="{{ posting['title'] }}" {% if selected_position == posting['title'] %}selected{% endif %}>{{ posting['title'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="applicantSearch">Search by Applicant Name</label>
+                <input id="applicantSearch" name="search" type="search" value="{{ search }}" placeholder="Enter applicant name">
+            </div>
+            <div class="filter-actions">
+                <button class="btn" type="submit">Apply Filters</button>
+                <a class="btn-reset" href="/pipeline">Reset</a>
+            </div>
+        </form>
+
+        {% set stage_notes = {
+            'Applied': 'New applications received',
+            'Screened': 'Initial review complete',
+            'Interviewed': 'Interview stage',
+            'Offered': 'Offer extended',
+            'Appointed': 'Hiring complete'
+        } %}
+        <div class="pipeline-board">
+            {% for stage in stages %}
+            <section class="stage-lane stage-lane--{{ stage | lower }}" aria-label="{{ stage }} stage">
+                <div class="lane-header">
+                    <div class="lane-title-group">
+                        <h2>{{ stage }}</h2>
+                        <span class="stage-count">{{ applications_by_stage[stage] | length }}</span>
+                    </div>
+                    <p class="lane-note">{{ stage_notes[stage] }}</p>
+                </div>
+                <div class="lane-candidates">
+                    {% for applicant in applications_by_stage[stage] %}
+                    <article class="app-card">
+                        <h3 class="applicant-name">{{ applicant['applicant_name'] }}</h3>
+                        <p class="applicant-position">{{ applicant['position_applied'] }}</p>
+                        <div class="applicant-meta">
+                            <span class="applicant-date">{{ applicant['date_applied'] }}</span>
+                            {% if applicant['screening_score'] is not none %}
+                                <span class="score-pill {{ 'score-high' if applicant['screening_score'] >= 80 else 'score-review' }}">Score: {{ applicant['screening_score'] }}/100</span>
+                            {% else %}
+                                <span class="score-pill score-empty">Unscreened</span>
+                            {% endif %}
+                        </div>
+                        <div class="card-actions">
+                            {% if next_stage[stage] %}
+                            <form class="advance-form" action="/move-stage/{{ applicant['id'] }}" method="POST">
+                                <input type="hidden" name="position" value="{{ selected_position }}">
+                                <input type="hidden" name="search" value="{{ search }}">
+                                <button class="btn btn-advance" type="submit">Advance →</button>
+                            </form>
+                            {% else %}
+                            <span class="complete-label">Final stage</span>
+                            {% endif %}
+                            <a class="details-link" href="/applications?search={{ applicant['applicant_name'] | urlencode }}">Details</a>
+                        </div>
+                    </article>
+                    {% else %}
+                    <p class="empty-stage">No applicants currently in this stage.</p>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

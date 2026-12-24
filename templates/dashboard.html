@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMDO Workspace - Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display: flex; background-color: #f4f6f9; color: #1e293b; min-height: 100vh; }
+
+        .sidebar { width: 250px; background-color: #161e2e; color: #94a3b8; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 15px; }
+        .brand { display: flex; align-items: center; gap: 12px; color: #fff; margin-bottom: 30px; }
+        .brand-badge { background: #3b82f6; padding: 8px 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+        .brand-title { font-size: 14px; font-weight: 600; }
+        .brand-sub { font-size: 10px; color: #64748b; letter-spacing: 0.5px; }
+        .nav-label { font-size: 11px; font-weight: 600; color: #64748b; margin: 18px 0 8px 10px; letter-spacing: 0.5px; }
+        .nav-item { display: block; padding: 10px 12px; color: #cbd5e1; text-decoration: none; border-radius: 6px; font-size: 14px; margin-bottom: 4px; }
+        .nav-item:hover { background-color: #1e293b; color: #fff; }
+        .nav-item.active { background-color: #334155; color: #fff; font-weight: 500; }
+        .user-profile { display: flex; align-items: center; gap: 10px; border-top: 1px solid #1e293b; padding-top: 15px; color: #fff; font-size: 13px; }
+        .avatar { width: 32px; height: 32px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+
+        .main { flex: 1; min-width: 0; padding: 28px 36px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .breadcrumb { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+        .page-title { font-size: 22px; font-weight: 700; color: #0f172a; }
+        .page-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+        .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-outline {
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+}
+.btn-outline:hover {
+    background-color: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.btn-primary {
+    background-color: #162238;
+    color: #ffffff;
+    border: 1px solid #162238;
+}
+.btn-primary:hover {
+    background-color: #0f172a;
+}
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            min-width: 100px;
+            min-height: 140px;
+            padding: 18px 20px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        }
+        .kpi-card:hover {
+            border-color: #b8c2d0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            transform: translateY(-2px);
+        }
+        .kpi-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-purple { background-color: #eef2ff; color: #4338ca; }
+        .icon-amber  { background-color: #fef3c7; color: #b45309; }
+        .icon-green  { background-color: #a7f3d0; color: #14532d; }
+        .icon-red    { background-color: #fee2e2; color: #b91c1c; }
+        .kpi-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+        .kpi-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #243452;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        .kpi-pill {
+            display: inline-block;
+            max-width: 100%;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 7px;
+            border-radius: 4px;
+            line-height: 1.1;
+        }
+        .pill-mint  { background-color: #a7f3d0; color: #065f46; }
+        .pill-amber { background-color: #ffedd5; color: #9a3412; }
+        .pill-sage  { background-color: #a7f3d0; color: #14532d; }
+        .pill-red   { background-color: #fee2e2; color: #991b1b; }
+
+        @media (max-width: 1024px) {
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+
+        .pipeline-card {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+        .pipeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .pipeline-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .pipeline-total { font-size: 12px; color: #6b7280; margin-left: auto; }
+        .pipeline-item { margin-bottom: 14px; }
+        .pipeline-meta { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+        .stage-label { font-size: 13px; font-weight: 500; color: #1f2937; }
+        .bar-track {
+            width: 100%;
+            height: 24px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: #1e293b;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            min-width: 38px;
+            transition: width 0.3s ease;
+        }
+        .pipeline-footer { margin-top: 16px; font-size: 11px; color: #6b7280; line-height: 1.4; }
+/* Pipeline and employee distribution layout. */
+.mid-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr; /* Give the pipeline panel more width. */
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.conversion-text {
+    font-size: 11.5px;
+    color: #9ca3af;
+}
+
+.dist-card {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dist-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    padding-top: 10px;
+}
+
+/* Donut chart proportions by employment type. */
+.donut-chart {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #161e2e 0% 65%,      /* Permanent - 65% */
+        #2b9e70 65% 85%,     /* Contractual - 20% */
+        #e0a138 85% 95%,     /* Job Order - 10% */
+        #d96248 95% 100%     /* Consultant - 5% */
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.donut-hole {
+    width: 105px;
+    height: 105px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-number {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.donut-sub {
+    font-size: 10px;
+    color: #9ca3af;
+}
+
+.dist-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 185px;
+}
+
+.legend-row {
+    display: grid;
+    grid-template-columns: 12px 1fr auto auto;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.legend-name { color: #374151; font-weight: 500; }
+.legend-val  { color: #111827; font-weight: 700; text-align: right; }
+.legend-pct  { color: #6b7280; font-size: 12px; width: 32px; text-align: right; }
+
+.alerts-card {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 20px 24px;
+}
+
+.alert-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.alert-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    color: #334155;
+}
+
+.alert-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.alert-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.dot-amber { background-color: #f59e0b; }
+.dot-red   { background-color: #ef4444; }
+.dot-blue  { background-color: #3b82f6; }
+
+.alert-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+}
+.alert-link:hover {
+    text-decoration: underline;
+}
+
+
+@media (max-width: 1024px) {
+    .mid-grid { grid-template-columns: 1fr; }
+    .dist-body { flex-direction: column; }
+}
+        .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); align-items: center; justify-content: center; z-index: 1000; }
+        .modal-content { background: #fff; padding: 24px; border-radius: 10px; width: 400px; max-width: calc(100vw - 32px); }
+        .section-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #0f172a; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .form-group input { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+        @media (max-width: 626px) {
+            body { display: block; }
+            .sidebar { width: 100%; min-height: auto; }
+            .main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <div class="brand-badge">HR</div>
+                <div>
+                    <div class="brand-title">HRMDO Workspace</div>
+                    <div class="brand-sub">INTERNAL STAFF TOOL</div>
+                </div>
+            </div>
+            <div class="nav-label">OVERVIEW</div>
+            <a href="/" class="nav-item active">● Dashboard</a>
+
+            <div class="nav-label">RECRUITMENT</div>
+            <a href="/postings" class="nav-item">● Posting</a>
+            <a href="/applications" class="nav-item">● Applications</a>
+            <a href="/pipeline" class="nav-item">● Pipeline</a>
+
+            <div class="nav-label">PERSONNEL</div>
+            <a href="/employees" class="nav-item">● Employee Portal</a>
+            <a href="/reports" class="nav-item">● Reports</a>
+        </div>
+        <div class="user-profile">
+            <div class="avatar">JD</div>
+            <div>Juan Dela Cruz</div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="header">
+            <div>
+                <div class="breadcrumb">Overview / <b>Dashboard</b></div>
+                <div class="page-title">Dashboard</div>
+                <div class="page-sub">Recruitment summary · Province of Pangasinan</div>
+            </div>
+            <div class="header-actions">
+                <a href="/export-report" class="btn btn-outline">Export Report</a>
+                <button type="button" class="btn btn-primary" id="openPostingModal">+ New Posting</button>
+            </div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon icon-purple">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="kpi-label">Total Employees</div>
+                    <div class="kpi-number">2,486</div>
+                </div>
+                <span class="kpi-pill pill-mint">▲ 12 since last month</span>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon icon-amber">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+     </div>
+        <div>
+            <div class="kpi-label">Vacant Positions</div>
+            <div class="kpi-number">45</div>
+        </div>
+        <span class="kpi-pill pill-amber">Requires Review</span>
+    </div>
+    
+    <div class="kpi-card">
+        <div class="kpi-icon icon-green">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </div>
+        <div>
+            <div class="kpi-label">New Hires (This Month)</div>
+            <div class="kpi-number">12</div>
+        </div>
+        <span class="kpi-pill pill-sage">▲ vs 8 last month</span>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-icon icon-red">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </svg>
+        </div>
+        <div>
+            <div class="kpi-label">Pending Approvals</div>
+            <div class="kpi-number">7</div>
+        </div>
+        <span class="kpi-pill pill-red">3 over SLA</span>
+    </div>
+</div>
+
+<div class="mid-grid">
+    <section class="pipeline-card">
+        <div class="pipeline-header">
+            <h2 class="pipeline-title">Recruitment Pipeline — Active Postings</h2>
+            <span class="pipeline-total">{{ total_applicants }} total applicants</span>
+        </div>
+
+       {% set stages_list = [
+            ('Applied', pipeline.get('Applied', 0), None),
+            ('Screened', pipeline.get('Screened', 0), pipeline.get('Applied', 0)),
+            ('Interviewed', pipeline.get('Interviewed', 0), pipeline.get('Screened', 0)),
+            ('Offered', pipeline.get('Offered', 0), pipeline.get('Interviewed', 0)),
+            ('Appointed', pipeline.get('Appointed', 0), pipeline.get('Offered', 0))
+        ] %}
+
+        {% set total = total_applicants if total_applicants > 0 else 1 %}
+        {% for stage, count, prev_count in stages_list %}
+            {% set percent = [100, ((count / total * 100) | round | int)] | min %}
+            <div class="pipeline-item">
+                <div class="pipeline-meta">
+                    <span class="stage-label">{{ stage }}</span>
+                    {% if prev_count is not none %}
+                        {% set conv = ((count / prev_count) * 100) | round(1) if prev_count > 0 else 0 %}
+                        <span class="conversion-text">{{ conv }}% conversion</span>
+                    {% endif %}
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" role="progressbar" aria-label="{{ stage }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ percent }}" data-width="{{ percent }}">{{ count }}</div>
+                </div>
+            </div>
+        {% endfor %}
+
+        <p class="pipeline-footer">
+            Bar length shows share of total applicants at each stage. Conversion % shows the move rate from the previous stage.
+        </p>
+    </section>
+
+    <section class="dist-card">
+        <div class="pipeline-header">
+            <h2 class="pipeline-title">Employee Distribution</h2>
+            <span class="pipeline-total">By employment type</span>
+        </div>
+
+        <div class="dist-body">
+            <div class="donut-chart">
+                <div class="donut-hole">
+                    <span class="donut-number">2,486</span>
+                    <span class="donut-sub">employees</span>
+                </div>
+            </div>
+
+            <div class="dist-legend">
+                <div class="legend-row">
+                    <span class="legend-dot" style="background-color: #161e2e;"></span>
+                    <span class="legend-name">Permanent</span>
+                    <span class="legend-val">1,617</span>
+                    <span class="legend-pct">65%</span>
+                </div>
+                <div class="legend-row">
+                    <span class="legend-dot" style="background-color: #2b9e70;"></span>
+                    <span class="legend-name">Contractual</span>
+                    <span class="legend-val">497</span>
+                    <span class="legend-pct">20%</span>
+                </div>
+                <div class="legend-row">
+                    <span class="legend-dot" style="background-color: #e0a138;"></span>
+                    <span class="legend-name">Job Order</span>
+                    <span class="legend-val">249</span>
+                    <span class="legend-pct">10%</span>
+                </div>
+                <div class="legend-row">
+                    <span class="legend-dot" style="background-color: #d96248;"></span>
+                    <span class="legend-name">Consultant</span>
+                    <span class="legend-val">123</span>
+                    <span class="legend-pct">5%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="alerts-card">
+    <div class="pipeline-header" style="margin-bottom: 8px;">
+        <h2 class="pipeline-title">System Alerts</h2>
+        <span class="pipeline-total">3 open</span>
+    </div>
+
+    <div class="alert-list">
+        <div class="alert-row">
+            <span class="alert-dot dot-amber"></span>
+            <div>
+                {{ vacant_count }} positions have been vacant and need review before the quarterly report.
+                <a href="#" class="alert-link" onclick="document.getElementById('openPostingModal').click(); return false;">Review vacant positions →</a>
+            </div>
+        </div>
+
+        <div class="alert-row">
+            <span class="alert-dot dot-red"></span>
+            <div>
+                3 department heads have not submitted performance evaluations, due in 5 days.
+                <a href="#" class="alert-link" onclick="alert('Reminder email sent to 3 department heads.'); return false;">Remind department heads →</a>
+            </div>
+        </div>
+
+        <div class="alert-row">
+            <span class="alert-dot dot-blue"></span>
+            <div>
+                Applications for Admin Aide III close tomorrow — check unscreened applicants.
+                <a href="/applications?stage=Applied" class="alert-link">Open applications →</a>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+    <div class="modal" id="postingModal" role="dialog" aria-modal="true" aria-labelledby="postingModalTitle">
+        <div class="modal-content">
+            <h2 class="section-title" id="postingModalTitle">Create New Job Posting</h2>
+            <form method="POST" action="/add-posting">
+                <div class="form-group">
+                    <label for="postingTitle">Position Title</label>
+                    <input type="text" id="postingTitle" name="title" placeholder="e.g. Administrative Officer II" required>
+                </div>
+                <div class="form-group">
+                    <label for="postingDepartment">Department</label>
+                    <select id="postingDepartment" name="department" required>
+                        <option value="HRMO">HRMO</option>
+                        <option value="Administrative">Administrative</option>
+                        <option value="Finance">Finance</option>
+                        <option value="IT / MIS">IT / MIS</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelPosting">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Posting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script>
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+    });
+
+    const postingModal = document.getElementById('postingModal');
+    const openPostingModal = document.getElementById('openPostingModal');
+    const cancelPosting = document.getElementById('cancelPosting');
+    const postingTitle = document.getElementById('postingTitle');
+
+    if (openPostingModal && postingModal) {
+        openPostingModal.addEventListener('click', () => {
+            postingModal.style.display = 'flex';
+            if (postingTitle) postingTitle.focus();
+        });
+    }
+
+    if (cancelPosting && postingModal) {
+        cancelPosting.addEventListener('click', () => {
+            postingModal.style.display = 'none';
+        });
+    }
+
+    if (postingModal) {
+        postingModal.addEventListener('click', (event) => {
+            if (event.target === postingModal) {
+                postingModal.style.display = 'none';
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && postingModal) {
+            postingModal.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>

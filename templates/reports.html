@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMDO Workspace - Reports</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display: flex; min-height: 100vh; background: #f4f6f9; color: #1e293b; }
+        .sidebar { width: 250px; flex-shrink: 0; background: #161e2e; color: #94a3b8; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 15px; }
+        .brand { display: flex; align-items: center; gap: 12px; color: #fff; margin-bottom: 30px; }
+        .brand-badge { background: #3b82f6; padding: 8px 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+        .brand-title { font-size: 14px; font-weight: 600; }
+        .brand-sub { font-size: 10px; color: #64748b; letter-spacing: .5px; }
+        .nav-label { margin: 18px 0 8px 10px; color: #64748b; font-size: 11px; font-weight: 600; letter-spacing: .5px; }
+        .nav-item { display: block; margin-bottom: 4px; padding: 10px 12px; border-radius: 6px; color: #cbd5e1; text-decoration: none; font-size: 14px; }
+        .nav-item:hover { background: #1e293b; color: #fff; }
+        .nav-item.active { background: #334155; color: #fff; font-weight: 500; }
+        .user-profile { display: flex; align-items: center; gap: 10px; padding-top: 15px; border-top: 1px solid #1e293b; color: #fff; font-size: 13px; }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #3b82f6; color: #fff; font-size: 12px; font-weight: bold; }
+        .main { flex: 1; min-width: 0; padding: 28px 36px; }
+        .breadcrumb { margin-bottom: 4px; color: #64748b; font-size: 12px; }
+        .page-title { color: #0f172a; font-size: 22px; font-weight: 700; }
+        .page-sub { margin-top: 3px; color: #64748b; font-size: 13px; }
+        .header { margin-bottom: 22px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .summary-card, .report-card, .distribution-card { padding: 18px; border: 1px solid #d1d5db; border-radius: 9px; background: #fff; }
+        .summary-label { color: #64748b; font-size: 12px; }
+        .summary-value { margin-top: 7px; color: #0f172a; font-size: 25px; font-weight: 700; }
+        .content-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 16px; margin-bottom: 18px; }
+        .section-title { margin-bottom: 14px; color: #0f172a; font-size: 15px; font-weight: 700; }
+        .stage-row { display: grid; grid-template-columns: 110px 1fr 34px; align-items: center; gap: 10px; margin: 12px 0; font-size: 12px; }
+        .stage-name { color: #475569; }
+        .bar-track { height: 10px; overflow: hidden; border-radius: 999px; background: #e2e8f0; }
+        .bar-fill { height: 100%; border-radius: inherit; background: #162238; }
+        .stage-value { text-align: right; color: #334155; font-weight: 700; }
+        .type-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 11px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+        .type-row:last-child { border-bottom: 0; }
+        .type-name { color: #475569; }
+        .type-count { color: #0f172a; font-weight: 700; }
+        .export-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .report-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+        .report-card h3 { color: #0f172a; font-size: 14px; }
+        .report-card p { flex: 1; color: #64748b; font-size: 12px; line-height: 1.5; }
+        .btn { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 13px; border: 1px solid #162238; border-radius: 6px; background: #162238; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; }
+        .btn:hover { background: #0f172a; }
+        @media (max-width: 1000px) { .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .content-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 760px) { body { display: block; } .sidebar { width: 100%; } .main { padding: 20px; } }
+        @media (max-width: 520px) { .summary-grid, .export-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <div class="brand"><div class="brand-badge">HR</div><div><div class="brand-title">HRMDO Workspace</div><div class="brand-sub">INTERNAL STAFF TOOL</div></div></div>
+            <div class="nav-label">OVERVIEW</div>
+            <a href="/" class="nav-item">● Dashboard</a>
+            <div class="nav-label">RECRUITMENT</div>
+            <a href="/postings" class="nav-item">● Posting</a>
+            <a href="/applications" class="nav-item">● Applications</a>
+            <a href="/pipeline" class="nav-item">● Pipeline</a>
+            <div class="nav-label">PERSONNEL</div>
+            <a href="/employees" class="nav-item">● Employee Portal</a>
+            <a href="/reports" class="nav-item active" aria-current="page">● Reports</a>
+        </div>
+        <div class="user-profile"><div class="avatar">JD</div><div>Juan Dela Cruz</div></div>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <div class="breadcrumb">Personnel / Reports</div>
+            <h1 class="page-title">Executive Reports</h1>
+            <p class="page-sub">Recruitment activity and employee workforce summary.</p>
+        </header>
+
+        <div class="summary-grid">
+            <section class="summary-card"><div class="summary-label">Total Applicants</div><div class="summary-value">{{ application_total }}</div></section>
+            <section class="summary-card"><div class="summary-label">Open Positions</div><div class="summary-value">{{ posting_total }}</div></section>
+            <section class="summary-card"><div class="summary-label">Appointed Applicants</div><div class="summary-value">{{ applications_by_stage.get('Appointed', 0) }}</div></section>
+            <section class="summary-card"><div class="summary-label">Total Employees</div><div class="summary-value">{{ employee_total }}</div></section>
+        </div>
+
+        <div class="content-grid">
+            <section class="distribution-card">
+                <h2 class="section-title">Recruitment Pipeline Summary</h2>
+                {% set max_stage = [applications_by_stage.values() | max if applications_by_stage else 0, 1] | max %}
+                {% for stage in stages %}
+                {% set count = applications_by_stage.get(stage, 0) %}
+                {% set percent = (count / max_stage * 100) | round | int %}
+                <div class="stage-row">
+                    <span class="stage-name">{{ stage }}</span>
+                    <div class="bar-track"><div class="bar-fill" role="progressbar" aria-label="{{ stage }}" aria-valuemin="0" aria-valuemax="{{ max_stage }}" aria-valuenow="{{ count }}" style="width: {{ percent }}%;"></div></div>
+                    <span class="stage-value">{{ count }}</span>
+                </div>
+                {% endfor %}
+            </section>
+
+            <section class="distribution-card">
+                <h2 class="section-title">Employee Distribution</h2>
+                {% for item in employee_distribution %}
+                <div class="type-row"><span class="type-name">{{ item.type }}</span><span class="type-count">{{ item.count }}</span></div>
+                {% endfor %}
+            </section>
+        </div>
+
+        <h2 class="section-title">Download Reports</h2>
+        <div class="export-grid">
+            <article class="report-card">
+                <h3>Recruitment Pipeline Data</h3>
+                <p>Download applicant names, contact details, applied positions, current stages, application dates, and screening scores.</p>
+                <a class="btn" href="/export-report" download>Download Applicant CSV</a>
+            </article>
+            <article class="report-card">
+                <h3>Employee Masterlist</h3>
+                <p>Download employee IDs, positions, departments, employment types, and current statuses.</p>
+                <a class="btn" href="/export-employees" download>Download Employee CSV</a>
+            </article>
+        </div>
+    </main>
+</body>
+</html>
